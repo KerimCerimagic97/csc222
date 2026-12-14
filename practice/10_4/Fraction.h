@@ -15,6 +15,7 @@ public:
     Fraction();                          
     Fraction(int num, int denom); 
     Fraction(const string &str);
+    Fraction(int num);
 
     std::string to_string() const;
     

@@ -32,6 +32,11 @@ Fraction::Fraction(const string& str) {
     denominator = stoi(str.substr(slash + 1));
 }
 
+Fraction::Fraction(int num) {
+	numerator = num;
+	denominator = 1;
+}
+
 string Fraction::to_string() const{
 	if (denominator == 1) {
 		return std::to_string(numerator);

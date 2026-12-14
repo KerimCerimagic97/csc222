@@ -50,7 +50,7 @@ TEST_CASE("Test integer Fractions render properly") {
     Fraction f2(18, 3);
     CHECK(f2.to_string() == "6");
 }
-/*
+
 TEST_CASE("Test can construct Fraction from integer") {
     Fraction f1(5);
     CHECK(f1.numerator == 5);
@@ -59,7 +59,7 @@ TEST_CASE("Test can construct Fraction from integer") {
     CHECK(f2.numerator == 42);
     CHECK(f2.denominator == 1);
 }
-
+/*
 TEST_CASE("Test string constructor with integers") {
     Fraction f1("15");
     CHECK(f1.numerator == 15);
