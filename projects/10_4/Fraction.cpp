@@ -13,8 +13,11 @@ Fraction::Fraction(int num, int denom) {
 };
 
 Fraction::Fraction(const string& str) {
-    int slashPos = str.find('/');
-    numerator = stoi(str.substr(0, slashPos));
-    denominator = stoi(str.substr(slashPos + 1));
+    int slash = str.find('/');
+    numerator = stoi(str.substr(0, slash));
+    denominator = stoi(str.substr(slash + 1));
 }
 
+string Fraction::to_string() const{
+	return std::to_string(numerator) +"/" + std::to_string(denominator);
+}
