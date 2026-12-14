@@ -38,7 +38,7 @@ int findLargestNumber(int n, int digit1, int digit2) {
     return stoi(str);
 }
 
-int main() {
+int program_main() {
     int testCases;
     cin >> testCases;
 
