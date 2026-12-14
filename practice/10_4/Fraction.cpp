@@ -33,6 +33,9 @@ Fraction::Fraction(const string& str) {
 }
 
 string Fraction::to_string() const{
+	if (denominator == 1) {
+		return std::to_string(numerator);
+	    }
 	return std::to_string(numerator) +"/" + std::to_string(denominator);
 }
 
