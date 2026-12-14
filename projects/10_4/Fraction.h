@@ -1,6 +1,6 @@
 #ifndef FRACTION_H
 #define FRACTION_H
-
+using namespace std;
 
 #include <string>
 
@@ -12,7 +12,8 @@ public:
 
 
     Fraction();                          
-    Fraction(int num, int denom);        
+    Fraction(int num, int denom); 
+    Fraction(const string &str);
 };
 
 
