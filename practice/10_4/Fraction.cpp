@@ -26,7 +26,7 @@ Fraction::Fraction(int num, int denom) {
     lower();
 };
 
-Fraction::Fraction(const string& str) {
+Fraction::Fraction(string str) {
     int slash = str.find('/');
     
     if (slash == string::npos) {
