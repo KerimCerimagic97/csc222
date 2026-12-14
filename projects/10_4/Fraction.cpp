@@ -2,6 +2,18 @@
 #include "Fraction.h"
 using namespace std;
 
+int gcd(int a, int b) {
+    a = abs(a);
+    b = abs(b);
+    while (b != 0) {
+        int remainder = a % b;
+        a = b;
+        b = remainder;
+    }
+    return a;
+}
+
+
 Fraction::Fraction() {
     numerator = 0;
     denominator = 1;
@@ -10,6 +22,8 @@ Fraction::Fraction() {
 Fraction::Fraction(int num, int denom) {
     numerator = num;
     denominator = denom;
+
+    lower();
 };
 
 Fraction::Fraction(const string& str) {
@@ -20,4 +34,11 @@ Fraction::Fraction(const string& str) {
 
 string Fraction::to_string() const{
 	return std::to_string(numerator) +"/" + std::to_string(denominator);
+}
+
+void Fraction::lower() {
+	int divisor = gcd(numerator,denominator);
+	numerator /= divisor;
+	denominator /= divisor;
+
 }

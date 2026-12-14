@@ -4,6 +4,7 @@ using namespace std;
 
 #include <string>
 
+int gcd(int a, int b);
 
 class Fraction {
 public:
@@ -16,6 +17,9 @@ public:
     Fraction(const string &str);
 
     std::string to_string() const;
+    
+private:
+    void lower();
 
 };
 
