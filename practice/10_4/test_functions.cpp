@@ -68,7 +68,7 @@ TEST_CASE("Test string constructor with integers") {
     CHECK(f2.numerator == 42);
     CHECK(f2.denominator == 1);
 }
-/*
+
 TEST_CASE("Test comparison operators for Fractions") {
     Fraction f1(1, 4);
     Fraction f2(3, 4);
@@ -82,70 +82,4 @@ TEST_CASE("Test comparison operators for Fractions") {
     CHECK((f4 <= f2) == true);
 }
 
-// ---- Step 9: arithmetic operators ----
 
-TEST_CASE("Test addition of Fractions") {
-    Fraction f1(1, 2);
-    Fraction f2(1, 3);
-    CHECK((f1 + f2).to_string() == "5/6");
-    CHECK((Fraction(1, 4) + Fraction(1, 4)).to_string() == "1/2");
-    CHECK((Fraction(1, 2) + Fraction(1, 2)).to_string() == "1");
-    CHECK((Fraction(-1, 2) + Fraction(1, 3)).to_string() == "-1/6");
-}
-
-TEST_CASE("Test subtraction of Fractions") {
-    Fraction f1(3, 4);
-    Fraction f2(1, 4);
-    CHECK((f1 - f2).to_string() == "1/2");
-    CHECK((f2 - f1).to_string() == "-1/2");
-    CHECK((Fraction(1, 2) - Fraction(1, 3)).to_string() == "1/6");
-    CHECK((f1 - f1).to_string() == "0");
-}
-
-TEST_CASE("Test multiplication of Fractions") {
-    Fraction f1(2, 3);
-    Fraction f2(3, 4);
-    CHECK((f1 * f2).to_string() == "1/2");
-    CHECK((Fraction(-2, 5) * Fraction(5, 7)).to_string() == "-2/7");
-    CHECK((Fraction(1, 2) * Fraction(0)).to_string() == "0");
-}
-
-TEST_CASE("Test division of Fractions") {
-    Fraction f1(1, 2);
-    Fraction f2(3, 4);
-    CHECK((f1 / f2).to_string() == "2/3");
-    CHECK((Fraction(3, 4) / Fraction(-3, 4)).to_string() == "-1");
-    CHECK((Fraction(5) / Fraction(2)).to_string() == "5/2");
-}
-
-TEST_CASE("Test division by zero throws") {
-    CHECK_THROWS_AS(Fraction(1, 2) / Fraction(0), invalid_argument);
-    CHECK_THROWS_AS(Fraction(1, 0), invalid_argument);
-}
-
-TEST_CASE("Test negative denominators are normalized") {
-    Fraction f1(3, -4);
-    CHECK(f1.numerator == -3);
-    CHECK(f1.denominator == 4);
-    Fraction f2(-3, -4);
-    CHECK(f2.to_string() == "3/4");
-}
-
-// ---- Step 9 (extension): mixing Fractions with ints ----
-
-TEST_CASE("Test operations mixing Fractions and ints") {
-    Fraction f(1, 2);
-    CHECK((f + 1).to_string() == "3/2");
-    CHECK((1 + f).to_string() == "3/2");
-    CHECK((f - 1).to_string() == "-1/2");
-    CHECK((2 - f).to_string() == "3/2");
-    CHECK((f * 4).to_string() == "2");
-    CHECK((4 * f).to_string() == "2");
-    CHECK((f / 2).to_string() == "1/4");
-    CHECK((3 / f).to_string() == "6");
-    CHECK((f == Fraction(1, 2)) == true);
-    CHECK((f < 1) == true);
-    CHECK((2 > f) == true);
-}
-
-*/

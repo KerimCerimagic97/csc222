@@ -56,3 +56,19 @@ void Fraction::lower() {
 	denominator /= divisor;
 
 }
+
+bool operator==( Fraction a, Fraction b) {
+    return a.numerator == b.numerator && a.denominator == b.denominator;
+}
+
+bool operator<(Fraction a, Fraction b) {
+    return (int)a.numerator * b.denominator <
+           (int)b.numerator * a.denominator;
+}
+
+bool operator!=(Fraction a, const Fraction b) { return !(a == b); }
+bool operator>(Fraction a, Fraction b)  { return b < a; }
+bool operator<=(Fraction a, Fraction b) { return !(b < a); }
+bool operator>=(Fraction a, const Fraction b) { return !(a < b); }
+
+
