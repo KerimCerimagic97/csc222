@@ -28,8 +28,14 @@ Fraction::Fraction(int num, int denom) {
 
 Fraction::Fraction(const string& str) {
     int slash = str.find('/');
-    numerator = stoi(str.substr(0, slash));
-    denominator = stoi(str.substr(slash + 1));
+    
+    if (slash == string::npos) {
+	    numerator = stoi(str);
+	    denominator = 1;
+    }else{
+	numerator = stoi(str.substr(0, slash));
+        denominator = stoi(str.substr(slash + 1));
+    }
 }
 
 Fraction::Fraction(int num) {
